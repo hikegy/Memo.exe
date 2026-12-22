@@ -2,42 +2,41 @@
 
 **Your thoughts. Locally stored. Under control.**
 
-Memo.exe — автономное браузерное приложение для заметок, идей и быстрых записей.
+Memo.exe — a standalone, browser-based application for notes, ideas, and quick jottings.
 
-## Возможности
-- Создание и редактирование заметок с автосохранением.
-- Хранение в IndexedDB браузера.
-- Markdown-подобное форматирование и предпросмотр.
-- Теги, поиск, сортировка.
-- Закреплённые заметки и избранное.
-- Архив и удаление.
-- Экспорт и импорт резервной копии JSON.
-- Тёмная и светлая темы.
-- Адаптивный интерфейс.
-- Горячие клавиши: `N` — новая заметка, `Ctrl/Cmd + K` — поиск, `Ctrl/Cmd + S` — сохранить.
+## Features
+- Create and edit notes with auto-save.
+- Data stored in the browser’s IndexedDB.
+- Markdown-style formatting and preview.
+- Tags, search, and sorting.
+- Pinned notes and favorites.
+- Archive and deletion.
+- Export and import of JSON backups.
+- Dark and light themes.
+- Responsive interface.
+- Keyboard shortcuts: `N` for a new note, `Ctrl/Cmd + K` for search, `Ctrl/Cmd + S` to save.
 
-## Запуск
-Откройте `index.html` в современном браузере. Для наиболее предсказуемой работы можно запустить локальный статический сервер:
+## Getting Started
+Open `index.html` in a modern web browser. For the most reliable experience, you can run a local static server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Затем откройте `http://localhost:8000`.
+Then, navigate to `http://localhost:8000`.
 
-Приложение не требует backend, аккаунта, сборки или установки зависимостей. Google Fonts используются только для оформления; заметки не отправляются в сеть.
+The application requires no backend, user account, build process, or dependency installation. Google Fonts are used solely for styling; your notes are never sent over the network.
 
-## Важно о хранении
-Заметки хранятся в IndexedDB конкретного браузерного профиля. Они сохраняются после закрытия вкладки и перезапуска браузера, но не синхронизируются между устройствами. Очистка данных сайта/профиля или удаление браузерного профиля может удалить заметки. Регулярно экспортируйте JSON-резервную копию через «Настройки и данные».
+## Important Note on Storage
+Notes are stored in the IndexedDB of your specific browser profile. They persist after closing the tab or restarting the browser, but they are not synchronized across devices. Clearing site/profile data or deleting your browser profile may result in the loss of your notes. Please export a JSON backup regularly via the "Settings & Data" section.
 
-## Безопасность
-Данные остаются в браузере и не отправляются на сервер приложением. Это не шифрованное хранилище: другие люди с доступом к тому же профилю браузера потенциально могут открыть заметки.
+## Security
+Your data remains within your browser and is never transmitted to a server by the application. Note that this is not encrypted storage: others with access to the same browser profile could potentially view your notes.
 
-## Структура
-- `index.html` — интерфейс.
-- `styles.css` — оформление и адаптивность.
-- `app.js` — логика и IndexedDB.
-- `assets/favicon.svg` — иконка.
+## Structure
+- `index.html` — the application interface. - `styles.css` — styling and responsiveness.
+- `app.js` — logic and IndexedDB.
+- `assets/favicon.svg` — icon.
 
-## Версия
+## Version
 1.0.0
