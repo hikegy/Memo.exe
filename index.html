@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Memo.exe — локальное пространство для заметок и идей.">
+  <title>Memo.exe — your thoughts, locally stored</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">m<span>.</span></div>
+        <div><div class="brand-name">Memo.exe</div><div class="brand-caption">LOCAL NOTE SYSTEM</div></div>
+      </div>
+      <button class="new-note" id="newNoteBtn"><span>＋</span> Новая заметка <kbd>N</kbd></button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">▤</span> Все заметки <span class="nav-count" id="allCount">0</span></button>
+        <button class="nav-item" data-view="pinned"><span class="nav-icon">⌑</span> Закреплённые <span class="nav-count" id="pinnedCount">0</span></button>
+        <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span> Избранное <span class="nav-count" id="favoriteCount">0</span></button>
+        <button class="nav-item" data-view="archive"><span class="nav-icon">▱</span> Архив <span class="nav-count" id="archiveCount">0</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="nav-label tags-heading">TAGS <button id="addTagBtn" title="Добавить тег">＋</button></div>
+      <div id="tagList" class="tag-list"><div class="empty-tags">Тегов пока нет</div></div>
+      <div class="sidebar-bottom">
+        <div class="storage-status"><span class="status-dot"></span><div><b>Local storage</b><small>Данные остаются на устройстве</small></div></div>
+        <button class="settings-link" id="settingsBtn"><span>⚙</span> Настройки и данные</button>
+        <div class="sidebar-foot">BUILD. EXPLORE. EXPERIMENT. REPEAT.</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumb"><span>WORKSPACE</span><i>/</i><b id="viewTitle">Все заметки</b></div>
+        <div class="top-actions">
+          <div class="save-indicator"><span class="status-dot"></span><span id="saveStatus">Сохранено локально</span></div>
+          <button class="icon-btn" id="themeBtn" title="Переключить тему" aria-label="Переключить тему">☼</button>
+          <button class="icon-btn" id="settingsTopBtn" title="Настройки">⚙</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="list-panel" id="listPanel">
+          <div class="page-heading">
+            <div><div class="eyebrow" id="pageEyebrow">YOUR PERSONAL SPACE</div><h1 id="pageTitle">Все заметки<span class="heading-dot">.</span></h1><p id="pageSubtitle">Мысли, идеи и всё, что не хочется забывать.</p></div>
+            <button class="primary-btn compact-new" id="newNoteTop">＋ Создать</button>
+          </div>
+          <div class="list-toolbar">
+            <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск по заметкам..." autocomplete="off"><kbd>⌘ K</kbd></div>
+            <select id="sortSelect" aria-label="Сортировка"><option value="updated">Последние изменения</option><option value="created">Сначала новые</option><option value="title">По названию</option></select>
+          </div>
+          <div id="notesList" class="notes-list"></div>
+          <div id="emptyState" class="empty-state hidden"><div class="empty-art">✳</div><h2>Пока здесь тихо.</h2><p>Создай первую заметку — пусть мысли перестанут жить только в голове.</p><button class="primary-btn" id="emptyCreateBtn">＋ Создать заметку</button></div>
+        </div>
+
+        <section class="editor-panel" id="editorPanel">
+          <div class="editor-empty" id="editorEmpty"><div class="editor-empty-icon">✎</div><h2>Выбери заметку</h2><p>Или создай новую, чтобы начать записывать мысли.</p><button class="secondary-btn" id="editorCreateBtn">＋ Новая заметка</button></div>
+          <div class="editor-content hidden" id="editorContent">
+            <div class="editor-toolbar">
+              <div class="editor-location"><span class="tiny-dot"></span><span id="editorFolder">PERSONAL NOTE</span></div>
+              <div class="editor-actions">
+                <button class="icon-btn" id="pinBtn" title="Закрепить">⌑</button>
+                <button class="icon-btn" id="favoriteBtn" title="В избранное">♡</button>
+                <button class="icon-btn" id="archiveBtn" title="Архивировать">▱</button>
+                <button class="icon-btn danger-hover" id="deleteBtn" title="Удалить">⌫</button>
+              </div>
+            </div>
+            <input id="noteTitle" class="note-title" placeholder="Название заметки" maxlength="120">
+            <div class="note-meta"><span id="noteDate">Создано только что</span><span class="meta-separator">·</span><span id="wordCount">0 слов</span><span class="autosave-label"><span class="status-dot"></span> Автосохранение</span></div>
+            <div class="tag-editor" id="noteTags"></div>
+            <div class="format-toolbar">
+              <button data-format="bold" title="Жирный"><b>B</b></button><button data-format="italic" title="Курсив"><i>I</i></button><button data-format="heading" title="Заголовок">H</button><button data-format="list" title="Список">☷</button><button data-format="quote" title="Цитата">❞</button><button data-format="code" title="Код">&lt;/&gt;</button>
+              <span class="format-divider"></span><button id="previewBtn" class="preview-toggle">Предпросмотр</button>
+            </div>
+            <textarea id="noteBody" class="note-body" placeholder="Начни писать здесь...&#10;&#10;Можно использовать Markdown: **жирный**, *курсив*, # заголовки, - списки, `код`."></textarea>
+            <article id="markdownPreview" class="markdown-preview hidden"></article>
+            <div class="editor-footer"><span>MARKDOWN SUPPORTED</span><span>YOUR DATA NEVER LEAVES THIS BROWSER</span></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><div class="eyebrow">MEMO.EXE / PREFERENCES</div><h2 id="modalTitle">Настройки и данные</h2></div><button class="icon-btn" id="closeModal">×</button></div>
+      <div class="settings-section"><h3>Резервная копия</h3><p>Экспортируй заметки в JSON, чтобы перенести их на другое устройство или сохранить отдельно.</p><div class="settings-buttons"><button class="primary-btn" id="exportBtn">↓ Экспортировать данные</button><label class="secondary-btn file-label">↑ Импортировать JSON<input type="file" id="importInput" accept=".json,application/json" hidden></label></div></div>
+      <div class="settings-section"><h3>Хранилище</h3><div class="storage-info"><div><span id="storageNoteCount">0 заметок</span><small>Сохранено в IndexedDB этого браузера</small></div><span class="storage-badge">LOCAL ONLY</span></div></div>
+      <div class="settings-section danger-zone"><h3>Опасная зона</h3><p>Удаление всех заметок необратимо. Перед этим рекомендуем сделать экспорт.</p><button class="danger-btn" id="wipeBtn">Удалить все данные</button></div>
+      <div class="modal-foot">Memo.exe v1.0.0 · by hikegy</div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
