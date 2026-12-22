@@ -1,9 +1,9 @@
 # Changelog
 
 ## 1.0.0 — Initial release
-- Локальные заметки с автосохранением через IndexedDB.
-- Markdown-подобное форматирование и предпросмотр.
-- Теги, поиск, сортировка, закрепление, избранное и архив.
-- Импорт и экспорт JSON.
-- Тёмная и светлая темы.
-- Адаптивный интерфейс.
+- Local notes with auto-saving via IndexedDB.
+- Markdown-style formatting and preview.
+- Tags, search, sorting, pinning, favorites, and archiving.
+- JSON import and export.
+- Dark and light themes.
+- Responsive interface.
